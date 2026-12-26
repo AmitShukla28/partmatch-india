@@ -1,0 +1,16 @@
+part_number,brand,thread_size,mounting,sensing_dist_mm,output_type,logic,wire_type,v_min,v_max,connection,ip_rating,switching_freq_hz,approx_price_inr
+PRD12-4DN,Autonics,M12,Flush,4.0,NPN,NO,3-wire,12,24,Cable,IP67,500,650
+PRD12-4DP,Autonics,M12,Flush,4.0,PNP,NO,3-wire,12,24,Cable,IP67,500,650
+PRD12-8DN,Autonics,M12,Non-Flush,8.0,NPN,NO,3-wire,12,24,Cable,IP67,400,720
+PRD18-7DN,Autonics,M18,Flush,7.0,NPN,NO,3-wire,12,24,Cable,IP67,350,850
+PRD18-7DP,Autonics,M18,Flush,7.0,PNP,NO,3-wire,12,24,Cable,IP67,350,850
+PRD18-14DN,Autonics,M18,Non-Flush,14.0,NPN,NO,3-wire,12,24,Cable,IP67,200,920
+PIS-M12-4-NO-PNP,Selec,M12,Flush,4.0,PNP,NO,3-wire,10,30,Cable,IP67,500,520
+PIS-M12-4-NO-NPN,Selec,M12,Flush,4.0,NPN,NO,3-wire,10,30,Cable,IP67,500,520
+PIS-M18-8-NO-PNP,Selec,M18,Non-Flush,8.0,PNP,NO,3-wire,10,30,Cable,IP67,400,610
+PIS-M18-8-NO-NPN,Selec,M18,Non-Flush,8.0,NPN,NO,3-wire,10,30,Cable,IP67,400,610
+MPS-18N-5-NO,Multispan,M18,Flush,5.0,NPN,NO,3-wire,10,30,Cable,IP67,500,480
+MPS-18P-5-NO,Multispan,M18,Flush,5.0,PNP,NO,3-wire,10,30,Cable,IP67,500,480
+MPS-30P-15-NO,Multispan,M30,Non-Flush,15.0,PNP,NO,3-wire,10,30,Cable,IP67,200,790
+XS112B3PAL2,Schneider,M12,Flush,4.0,PNP,NO,3-wire,12,24,Cable,IP67,2500,1450
+E2E-X5ME1-M1,Omron,M18,Flush,5.0,NPN,NO,3-wire,12,24,M12 Connector,IP67,600,1850
