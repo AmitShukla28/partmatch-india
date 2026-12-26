@@ -1,3 +1,4 @@
+import io
 import json
 import os
 from urllib.parse import quote
@@ -5,7 +6,7 @@ import streamlit as st
 
 from part_matcher import load_database, find_drop_in_matches
 
-# --- PAGE CONFIG (Centered layout works best on mobile screens) ---
+# --- PAGE CONFIG ---
 st.set_page_config(
     page_title="PartMatch India | 24-Hr Drop-In Finder",
     page_icon="⚡",
@@ -13,7 +14,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Custom CSS for cleaner mobile touch targets and badges
+# Custom CSS for mobile touch targets and badges
 st.markdown(
     """
     <style>
@@ -26,7 +27,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# --- DEFAULT SESSION STATE FOR SPECS ---
+# --- DEFAULT SESSION STATE ---
 DEFAULTS = {
     "failed_part": "Omron E2E-X5ME1",
     "thread_size": "M18",
@@ -50,11 +51,20 @@ def get_db():
     return load_database("sensors_db.csv")
 
 
+def get_default_api_key() -> str:
+    env_key = os.getenv("GEMINI_API_KEY", "")
+    if env_key:
+        return env_key
+    try:
+        return st.secrets.get("GEMINI_API_KEY", "")
+    except Exception:
+        return ""
+
+
 def extract_specs_with_gemini(image_bytes: bytes, api_key: str) -> dict:
-    """Optional Vision AI extraction using Gemini 2.5 Flash."""
+    """Vision AI extraction using Gemini 3.5 Flash-Lite."""
     from google import genai
     from PIL import Image
-    import io
 
     client = genai.Client(api_key=api_key)
     img = Image.open(io.BytesIO(image_bytes))
@@ -95,11 +105,25 @@ def build_whatsapp_url(phone: str, failed_part: str, match_sensor, score: int, q
         f"- Delivery Location: {city or 'Not specified'}\n"
         f"Please confirm same-day stock & UPI payment details."
     )
-    return f"https://api.whatsapp.com/send?phone={clean_phone}&text={quote(msg)}"
+    return f"[https://api.whatsapp.com/send?phone=](https://api.whatsapp.com/send?phone=){clean_phone}&text={quote(msg)}"
 
 
+def render_whatsapp_button(url: str, label: str, primary: bool = True):
+    btn_bg = "#25D366" if primary else "#262730"
+    st.markdown(
+        f"""
+        <a href="{url}" target="_blank" rel="noopener noreferrer"
+           style="display:block; text-align:center; background-color:{btn_bg};
+                  color:white; padding:0.65rem 1rem; border-radius:0.5rem;
+                  text-decoration:none; font-weight:600; margin-top:0.5rem;">
+           {label}
+        </a>
+        """,
+        unsafe_allow_html=True,
+    )
 
-# --- SIDEBAR SETTINGS (For Demo & Configuration) ---
+
+# --- SIDEBAR SETTINGS ---
 with st.sidebar:
     st.header("Settings")
     whatsapp_number = st.text_input(
@@ -109,7 +133,7 @@ with st.sidebar:
     )
     gemini_api_key = st.text_input(
         "Gemini API Key (Optional for AI Photo Read)",
-        value=os.getenv("GEMINI_API_KEY", ""),
+        value=get_default_api_key(),
         type="password",
     )
     st.caption("Leave API key blank to test manually or preview uploaded photos.")
@@ -207,19 +231,8 @@ if search_clicked:
             f"({thread_size}, {mounting}, {sensing_dist_mm}mm, {output_type} {logic}, {operating_voltage}V, {connection})."
         )
         clean_phone = "".join(ch for ch in whatsapp_number if ch.isdigit())
-        st.link_button(
-                         btn_bg = "#25D366" if rank == 1 else "#262730"
-             st.markdown(
-                 f"""
-                 <a href="{wa_url}" target="_blank" rel="noopener noreferrer"
-                    style="display:block; text-align:center; background-color:{btn_bg};
-                           color:white; padding:0.6rem 1rem; border-radius:0.5rem;
-                           text-decoration:none; font-weight:600; margin-top:0.5rem;">
-                    📲 Order {sensor.part_number} on WhatsApp
-                 </a>
-                 """,
-                 unsafe_allow_html=True,
-             )
+        fallback_url = f"[https://api.whatsapp.com/send?phone=](https://api.whatsapp.com/send?phone=){clean_phone}&text={quote(fallback_msg)}"
+        render_whatsapp_button(fallback_url, "📲 Ask an Engineer on WhatsApp", primary=True)
     else:
         for rank, (sensor, score, warnings) in enumerate(matches, start=1):
             if score == 100:
@@ -257,11 +270,10 @@ if search_clicked:
                     qty=order_qty,
                     city=plant_city,
                 )
-                st.link_button(
+                render_whatsapp_button(
+                    wa_url,
                     f"📲 Order {sensor.part_number} on WhatsApp",
-                    url=wa_url,
-                    type="primary" if rank == 1 else "secondary",
-                    use_container_width=True,
+                    primary=(rank == 1),
                 )
 
     st.caption(
