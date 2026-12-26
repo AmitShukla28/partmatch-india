@@ -75,7 +75,7 @@ def extract_specs_with_gemini(image_bytes: bytes, api_key: str) -> dict:
     }
     If a field is unreadable, make the safest standard industrial estimate or omit it. Return raw JSON only.
     """
-        response = client.models.generate_content(
+    response = client.models.generate_content(
         model="gemini-3.5-flash-lite",
         contents=[prompt, img],
     )
