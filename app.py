@@ -208,10 +208,18 @@ if search_clicked:
         )
         clean_phone = "".join(ch for ch in whatsapp_number if ch.isdigit())
         st.link_button(
-            "📲 Ask an Engineer on WhatsApp",
-            url=f"[https://wa.me/](https://wa.me/){clean_phone}?text={quote(fallback_msg)}",
-            use_container_width=True,
-        )
+                         btn_bg = "#25D366" if rank == 1 else "#262730"
+             st.markdown(
+                 f"""
+                 <a href="{wa_url}" target="_blank" rel="noopener noreferrer"
+                    style="display:block; text-align:center; background-color:{btn_bg};
+                           color:white; padding:0.6rem 1rem; border-radius:0.5rem;
+                           text-decoration:none; font-weight:600; margin-top:0.5rem;">
+                    📲 Order {sensor.part_number} on WhatsApp
+                 </a>
+                 """,
+                 unsafe_allow_html=True,
+             )
     else:
         for rank, (sensor, score, warnings) in enumerate(matches, start=1):
             if score == 100:
