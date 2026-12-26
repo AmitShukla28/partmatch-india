@@ -95,7 +95,8 @@ def build_whatsapp_url(phone: str, failed_part: str, match_sensor, score: int, q
         f"- Delivery Location: {city or 'Not specified'}\n"
         f"Please confirm same-day stock & UPI payment details."
     )
-    return f"[https://wa.me/](https://wa.me/){clean_phone}?text={quote(msg)}"
+    return f"https://api.whatsapp.com/send?phone={clean_phone}&text={quote(msg)}"
+
 
 
 # --- SIDEBAR SETTINGS (For Demo & Configuration) ---
