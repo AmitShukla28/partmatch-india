@@ -29,7 +29,7 @@ st.markdown(
 
 # --- DEFAULT SESSION STATE ---
 DEFAULTS = {
-    "failed_part": "Omron E2E-X5ME1",
+    "failed_part": "Omron E2E-X5ME1-M1",
     "thread_size": "M18",
     "mounting": "Flush",
     "sensing_dist_mm": 5.0,
@@ -105,7 +105,7 @@ def build_whatsapp_url(phone: str, failed_part: str, match_sensor, score: int, q
         f"- Delivery Location: {city or 'Not specified'}\n"
         f"Please confirm same-day stock & UPI payment details."
     )
-    return f"[https://api.whatsapp.com/send?phone=](https://api.whatsapp.com/send?phone=){clean_phone}&text={quote(msg)}"
+    return f"https://wa.me/{clean_phone}?text={quote(msg)}"
 
 
 def render_whatsapp_button(url: str, label: str, primary: bool = True):
@@ -220,6 +220,7 @@ if search_clicked:
         mounting=mounting,
         connection=connection,
         min_freq_hz=int(min_freq_hz),
+        failed_part=failed_part,
     )
 
     st.subheader(f"✅ Found {len(matches)} Electrically Safe Match(es)")
@@ -231,7 +232,7 @@ if search_clicked:
             f"({thread_size}, {mounting}, {sensing_dist_mm}mm, {output_type} {logic}, {operating_voltage}V, {connection})."
         )
         clean_phone = "".join(ch for ch in whatsapp_number if ch.isdigit())
-        fallback_url = f"[https://api.whatsapp.com/send?phone=](https://api.whatsapp.com/send?phone=){clean_phone}&text={quote(fallback_msg)}"
+        fallback_url = f"https://wa.me/{clean_phone}?text={quote(fallback_msg)}"
         render_whatsapp_button(fallback_url, "📲 Ask an Engineer on WhatsApp", primary=True)
     else:
         for rank, (sensor, score, warnings) in enumerate(matches, start=1):
@@ -243,17 +244,27 @@ if search_clicked:
                 badge_html = f'<span class="badge-verify">{score}/100 VERIFY CAREFULLY</span>'
 
             with st.container(border=True):
-                top_l, top_r = st.columns([3, 1])
-                with top_l:
-                    st.markdown(f"### #{rank} {sensor.brand} `{sensor.part_number}`")
-                    st.markdown(badge_html, unsafe_allow_html=True)
-                with top_r:
-                    st.metric("Approx Price", f"₹{sensor.approx_price_inr}")
+                st.markdown(f"### #{rank} {sensor.brand} `{sensor.part_number}`")
+                st.markdown(badge_html, unsafe_allow_html=True)
+
+                m1, m2, m3 = st.columns(3)
+                m1.metric("Drop-In Price", f"₹{sensor.approx_price_inr:,}")
+                m2.metric(
+                    "Est. Savings",
+                    f"₹{sensor.savings_inr:,}" if sensor.savings_inr > 0 else "—",
+                    f"{sensor.savings_pct}% off" if sensor.savings_inr > 0 else None,
+                )
+                m3.metric(
+                    "Delivery",
+                    f"{sensor.lead_time_days} days",
+                    f"{sensor.days_saved} days faster" if sensor.days_saved > 0 else None,
+                )
 
                 st.write(
                     f"**Specs:** {sensor.thread_size} • {sensor.mounting} • {sensor.sensing_dist_mm} mm • "
                     f"{sensor.output_type} {sensor.logic} • {sensor.wire_type} • "
-                    f"{int(sensor.v_min)}–{int(sensor.v_max)}V DC • {sensor.connection} • {sensor.switching_freq_hz} Hz"
+                    f"{int(sensor.v_min)}–{int(sensor.v_max)}V DC • {sensor.connection} • "
+                    f"{sensor.switching_freq_hz} Hz • {sensor.ip_rating}"
                 )
 
                 if warnings:
