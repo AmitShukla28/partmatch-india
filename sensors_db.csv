@@ -1,16 +1,61 @@
-part_number,brand,thread_size,mounting,sensing_dist_mm,output_type,logic,wire_type,v_min,v_max,connection,ip_rating,switching_freq_hz,approx_price_inr
-PRD12-4DN,Autonics,M12,Flush,4.0,NPN,NO,3-wire,12,24,Cable,IP67,500,650
-PRD12-4DP,Autonics,M12,Flush,4.0,PNP,NO,3-wire,12,24,Cable,IP67,500,650
-PRD12-8DN,Autonics,M12,Non-Flush,8.0,NPN,NO,3-wire,12,24,Cable,IP67,400,720
-PRD18-7DN,Autonics,M18,Flush,7.0,NPN,NO,3-wire,12,24,Cable,IP67,350,850
-PRD18-7DP,Autonics,M18,Flush,7.0,PNP,NO,3-wire,12,24,Cable,IP67,350,850
-PRD18-14DN,Autonics,M18,Non-Flush,14.0,NPN,NO,3-wire,12,24,Cable,IP67,200,920
-PIS-M12-4-NO-PNP,Selec,M12,Flush,4.0,PNP,NO,3-wire,10,30,Cable,IP67,500,520
-PIS-M12-4-NO-NPN,Selec,M12,Flush,4.0,NPN,NO,3-wire,10,30,Cable,IP67,500,520
-PIS-M18-8-NO-PNP,Selec,M18,Non-Flush,8.0,PNP,NO,3-wire,10,30,Cable,IP67,400,610
-PIS-M18-8-NO-NPN,Selec,M18,Non-Flush,8.0,NPN,NO,3-wire,10,30,Cable,IP67,400,610
-MPS-18N-5-NO,Multispan,M18,Flush,5.0,NPN,NO,3-wire,10,30,Cable,IP67,500,480
-MPS-18P-5-NO,Multispan,M18,Flush,5.0,PNP,NO,3-wire,10,30,Cable,IP67,500,480
-MPS-30P-15-NO,Multispan,M30,Non-Flush,15.0,PNP,NO,3-wire,10,30,Cable,IP67,200,790
-XS112B3PAL2,Schneider,M12,Flush,4.0,PNP,NO,3-wire,12,24,Cable,IP67,2500,1450
-E2E-X5ME1-M1,Omron,M18,Flush,5.0,NPN,NO,3-wire,12,24,M12 Connector,IP67,600,1850
+part_number,brand,thread_size,mounting,sensing_dist_mm,output_type,logic,wiring,voltage_min,voltage_max,connection,ip_rating,switching_freq_hz,body_length_mm,housing_material,part_tier,approx_price_inr,lead_time_days
+PR08-1.5DP,Autonics,M8,Flush,1.5,PNP,NO,3-wire,12,24,Cable,IP67,1500,40,Stainless Steel,Drop_In,780,2
+PR08-1.5DN,Autonics,M8,Flush,1.5,NPN,NO,3-wire,12,24,Cable,IP67,1500,40,Stainless Steel,Drop_In,780,2
+PR08-2DP,Autonics,M8,Non-Flush,2.0,PNP,NO,3-wire,12,24,Cable,IP67,1000,40,Stainless Steel,Drop_In,820,2
+PR08-2DP2,Autonics,M8,Flush,2.0,PNP,NC,3-wire,12,24,Cable,IP67,1000,40,Stainless Steel,Drop_In,850,3
+PIS-M8-2-NO-PNP,Selec,M8,Flush,2.0,PNP,NO,3-wire,10,30,Cable,IP67,1000,45,Nickel-Plated Brass,Drop_In,650,2
+PIS-M8-2-NO-PNP-C,Selec,M8,Flush,2.0,PNP,NO,3-wire,10,30,M12 Connector,IP67,1000,50,Nickel-Plated Brass,Drop_In,790,3
+MPS-08N-2-NO,Multispan,M8,Non-Flush,2.0,NPN,NO,3-wire,10,30,Cable,IP67,1000,45,Nickel-Plated Brass,Drop_In,590,2
+E2E-X1R5F1,Omron,M8,Flush,1.5,PNP,NO,3-wire,12,24,Cable,IP67,2000,40,Stainless Steel,Imported_OEM,3200,14
+IME08-02BPSZW2S,Sick,M8,Flush,2.0,PNP,NO,3-wire,10,30,Cable,IP67,2000,46,Nickel-Plated Brass,Imported_OEM,3450,21
+NBB2-8GM40-E2,Pepperl+Fuchs,M8,Flush,2.0,PNP,NO,3-wire,10,30,Cable,IP67,1500,40,Nickel-Plated Brass,Imported_OEM,3600,21
+NBB2-8GM40-E3,Pepperl+Fuchs,M8,Flush,2.0,PNP,NC,3-wire,10,30,Cable,IP67,1500,40,Nickel-Plated Brass,Imported_OEM,3750,21
+IE5338,IFM,M8,Flush,2.0,PNP,NO,3-wire,10,30,M12 Connector,IP67,2000,50,Stainless Steel,Imported_OEM,4400,28
+PRD12-4DN,Autonics,M12,Flush,4.0,NPN,NO,3-wire,12,24,Cable,IP67,500,49,Nickel-Plated Brass,Drop_In,850,2
+PRD12-4DP,Autonics,M12,Flush,4.0,PNP,NO,3-wire,12,24,Cable,IP67,500,49,Nickel-Plated Brass,Drop_In,850,2
+PRD12-4DP2,Autonics,M12,Flush,4.0,PNP,NC,3-wire,12,24,Cable,IP67,500,49,Nickel-Plated Brass,Drop_In,890,2
+PRDCM12-4DP,Autonics,M12,Flush,4.0,PNP,NO,3-wire,12,24,M12 Connector,IP67,500,55,Nickel-Plated Brass,Drop_In,980,2
+PRDCM12-4DP2,Autonics,M12,Flush,4.0,PNP,NC,3-wire,12,24,M12 Connector,IP67,500,55,Nickel-Plated Brass,Drop_In,1020,3
+PRD12-8DN,Autonics,M12,Non-Flush,8.0,NPN,NO,3-wire,12,24,Cable,IP67,400,56,Nickel-Plated Brass,Drop_In,920,2
+PRDCM12-8DP,Autonics,M12,Non-Flush,8.0,PNP,NO,3-wire,12,24,M12 Connector,IP67,400,62,Nickel-Plated Brass,Drop_In,1050,2
+PIS-M12-4-NO-PNP,Selec,M12,Flush,4.0,PNP,NO,3-wire,10,30,Cable,IP67,500,50,Nickel-Plated Brass,Drop_In,680,2
+PIS-M12-4-NO-NPN,Selec,M12,Flush,4.0,NPN,NO,3-wire,10,30,Cable,IP67,500,50,Nickel-Plated Brass,Drop_In,680,2
+PIS-M12-4-NO-PNP-C,Selec,M12,Flush,4.0,PNP,NO,3-wire,10,30,M12 Connector,IP67,500,55,Nickel-Plated Brass,Drop_In,820,2
+MPS-12P-4-NC,Multispan,M12,Flush,4.0,PNP,NC,3-wire,10,30,Cable,IP67,500,50,Nickel-Plated Brass,Drop_In,620,2
+XS112B3PAL2,Schneider,M12,Flush,4.0,PNP,NO,3-wire,12,24,Cable,IP67,1000,50,Nickel-Plated Brass,Imported_OEM,2450,7
+IFS204,IFM,M12,Flush,4.0,PNP,NO,3-wire,10,30,M12 Connector,IP68,700,60,Nickel-Plated Brass,Imported_OEM,4200,21
+IFS205,IFM,M12,Flush,4.0,PNP,NC,3-wire,10,30,M12 Connector,IP68,700,60,Nickel-Plated Brass,Imported_OEM,4350,21
+IME12-04BPSZC0S,Sick,M12,Flush,4.0,PNP,NO,3-wire,10,30,M12 Connector,IP67,2000,65,Nickel-Plated Brass,Imported_OEM,3650,18
+IME12-04BNSZW2S,Sick,M12,Flush,4.0,NPN,NO,3-wire,10,30,Cable,IP67,2000,50,Nickel-Plated Brass,Imported_OEM,3300,18
+NBB4-12GM50-E2-V1,Pepperl+Fuchs,M12,Flush,4.0,PNP,NO,3-wire,10,30,M12 Connector,IP67,1000,65,Nickel-Plated Brass,Imported_OEM,3900,21
+NBN8-12GM50-E2-V1,Pepperl+Fuchs,M12,Non-Flush,8.0,PNP,NO,3-wire,10,30,M12 Connector,IP67,800,65,Nickel-Plated Brass,Imported_OEM,4100,21
+PRD18-7DN,Autonics,M18,Flush,7.0,NPN,NO,3-wire,12,24,Cable,IP67,350,54,Nickel-Plated Brass,Drop_In,980,2
+PRD18-7DP,Autonics,M18,Flush,7.0,PNP,NO,3-wire,12,24,Cable,IP67,350,54,Nickel-Plated Brass,Drop_In,980,2
+PRDCM18-7DN,Autonics,M18,Flush,7.0,NPN,NO,3-wire,12,24,M12 Connector,IP67,350,60,Nickel-Plated Brass,Drop_In,1120,2
+PRDCM18-7DP,Autonics,M18,Flush,7.0,PNP,NO,3-wire,12,24,M12 Connector,IP67,350,60,Nickel-Plated Brass,Drop_In,1120,2
+PRDCM18-7DP2,Autonics,M18,Flush,7.0,PNP,NC,3-wire,12,24,M12 Connector,IP67,350,60,Nickel-Plated Brass,Drop_In,1150,3
+PRD18-14DN,Autonics,M18,Non-Flush,14.0,NPN,NO,3-wire,12,24,Cable,IP67,200,64,Nickel-Plated Brass,Drop_In,1080,2
+PRDCM18-14DP,Autonics,M18,Non-Flush,14.0,PNP,NO,3-wire,12,24,M12 Connector,IP67,200,70,Nickel-Plated Brass,Drop_In,1220,2
+PIS-M18-8-NO-PNP,Selec,M18,Non-Flush,8.0,PNP,NO,3-wire,10,30,Cable,IP67,400,55,Nickel-Plated Brass,Drop_In,790,2
+PIS-M18-8-NO-NPN,Selec,M18,Non-Flush,8.0,NPN,NO,3-wire,10,30,Cable,IP67,400,55,Nickel-Plated Brass,Drop_In,790,2
+PIS-M18-8-NO-PNP-C,Selec,M18,Flush,8.0,PNP,NO,3-wire,10,30,M12 Connector,IP67,400,62,Nickel-Plated Brass,Drop_In,950,2
+MPS-18N-5-NO,Multispan,M18,Flush,5.0,NPN,NO,3-wire,10,30,Cable,IP67,400,55,Nickel-Plated Brass,Drop_In,690,2
+MPS-18P-5-NO,Multispan,M18,Flush,5.0,PNP,NO,3-wire,10,30,Cable,IP67,400,55,Nickel-Plated Brass,Drop_In,690,2
+E2E-X5ME1-M1,Omron,M18,Flush,5.0,NPN,NO,3-wire,12,24,M12 Connector,IP67,600,53,Nickel-Plated Brass,Imported_OEM,3500,14
+IGS204,IFM,M18,Flush,8.0,PNP,NO,3-wire,10,30,M12 Connector,IP68,400,60,Nickel-Plated Brass,Imported_OEM,4600,21
+IGS205,IFM,M18,Flush,8.0,PNP,NC,3-wire,10,30,M12 Connector,IP68,400,60,Nickel-Plated Brass,Imported_OEM,4750,21
+IME18-08BPSZC0S,Sick,M18,Flush,8.0,PNP,NO,3-wire,10,30,M12 Connector,IP67,1000,69,Nickel-Plated Brass,Imported_OEM,3950,18
+IME18-12NPSZC0S,Sick,M18,Non-Flush,12.0,PNP,NO,3-wire,10,30,M12 Connector,IP67,500,69,Nickel-Plated Brass,Imported_OEM,4150,18
+XS118B3PAM12,Schneider,M18,Flush,8.0,PNP,NO,3-wire,12,24,M12 Connector,IP67,1000,60,Nickel-Plated Brass,Imported_OEM,3100,7
+PRD30-15DP,Autonics,M30,Flush,15.0,PNP,NO,3-wire,12,24,Cable,IP67,100,59,Nickel-Plated Brass,Drop_In,1280,2
+PRD30-15DN,Autonics,M30,Flush,15.0,NPN,NO,3-wire,12,24,Cable,IP67,100,59,Nickel-Plated Brass,Drop_In,1280,2
+PRDCM30-15DP,Autonics,M30,Flush,15.0,PNP,NO,3-wire,12,24,M12 Connector,IP67,100,65,Nickel-Plated Brass,Drop_In,1420,2
+PRD30-15DP2,Autonics,M30,Flush,15.0,PNP,NC,3-wire,12,24,Cable,IP67,100,59,Nickel-Plated Brass,Drop_In,1320,3
+PRDCM30-25DP,Autonics,M30,Non-Flush,25.0,PNP,NO,3-wire,12,24,M12 Connector,IP67,100,75,Nickel-Plated Brass,Drop_In,1550,3
+PIS-M30-15-NO-PNP,Selec,M30,Non-Flush,15.0,PNP,NO,3-wire,10,30,Cable,IP67,200,60,Nickel-Plated Brass,Drop_In,980,2
+MPS-30P-15-NO,Multispan,M30,Non-Flush,15.0,PNP,NO,3-wire,10,30,Cable,IP67,200,60,Nickel-Plated Brass,Drop_In,890,2
+IIS204,IFM,M30,Flush,15.0,PNP,NO,3-wire,10,30,M12 Connector,IP68,200,60,Nickel-Plated Brass,Imported_OEM,5200,21
+IME30-15NPSZW2S,Sick,M30,Non-Flush,15.0,PNP,NO,3-wire,10,30,Cable,IP67,500,71,Nickel-Plated Brass,Imported_OEM,4600,21
+NBN15-30GM50-E2-V1,Pepperl+Fuchs,M30,Non-Flush,15.0,PNP,NO,3-wire,10,30,M12 Connector,IP67,400,65,Nickel-Plated Brass,Imported_OEM,4850,21
+XS130B3PAL2,Schneider,M30,Flush,15.0,PNP,NO,3-wire,12,24,Cable,IP67,500,60,Nickel-Plated Brass,Imported_OEM,3700,7
+E2E-X15B1D30-M1,Omron,M30,Flush,15.0,PNP,NO,3-wire,12,24,M12 Connector,IP67,250,62,Nickel-Plated Brass,Imported_OEM,4950,14
